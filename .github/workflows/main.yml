@@ -1,0 +1,35 @@
+
+name: Ambiente macOS - Vaio TL10
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-latest
+
+    steps:
+      - name: Identificar macOS
+        run: |
+          sw_vers
+
+      - name: Verificar Xcode
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Verificar Swift
+        run: |
+          swift --version
+
+      - name: Verificar ferramentas
+        run: |
+          uname -a
+          git --version
+          clang --version
+
